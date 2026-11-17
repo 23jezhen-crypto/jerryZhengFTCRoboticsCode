@@ -28,35 +28,50 @@ public class JerryAuto extends LinearOpMode {
     private CRServo Ball_R_servo;
     private DcMotor intakeMotor;
     private DcMotor shooterMotor;
+
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose apple = poseFactory.of(56, 9, 270);
     private final Pose point1 = poseFactory.of(8.9907, 9.2575, -90);
     private final Pose point1Control1 = poseFactory.of(37.6028, 59.5867, 0);
-    private final Pose path1Start = poseFactory.of(8.9907, 9.2575, -90);
-    private final Pose path1 = poseFactory.of(61.4837, 133.1405, 90);
-    private final Pose path1Control1 = poseFactory.of(17.4305, 79.5142, 0);
-    private final Pose point3Start = poseFactory.of(61.4837, 133.1405, 90);
-    private final Pose point3 = poseFactory.of(12.8031, 118.3001, 90);
+    private final Pose point2Start = poseFactory.of(8.9907, 9.2575, -90);
+    private final Pose point2 = poseFactory.of(23.7889, 105.3874, -90);
+    private final Pose point2Control1 = poseFactory.of(33.3431, 60.1253, 0);
+    private final Pose path3Start = poseFactory.of(23.7889, 105.3874, -90);
+    private final Pose path3 = poseFactory.of(61.4837, 133.1405, 90);
+    private final Pose path3Control1 = poseFactory.of(65.8048, 106.5412, 0);
+    private final Pose point4Start = poseFactory.of(61.4837, 133.1405, 90);
+    private final Pose point4 = poseFactory.of(12.8031, 118.3001, 90);
+    private final Pose point4Control1 = poseFactory.of(38.4351, 106.5412, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                //for shooting at start
+                //shoots
                 instant(() -> shooterMotor.setPower(0.5325)),
                 waitMs(3000),
                 instant(() -> intakeServo.setPower(-1)),
                 waitMs(5000),
                 instant(()-> intakeServo.setPower(0)),
                 instant(() -> shooterMotor.setPower(0)),
-                //goes to colect balls
+                //moves to get balls
                 follow(follower, path1()),
-
-                //goes to second shooting area
-                follow(follower, path1_2()),
-
-                //parking
-                follow(follower, path3())
+                instant(()->intakeMotor.setPower(1)),
+                instant(()->Ball_L_servo.setPower(1)),
+                instant(()->Ball_R_servo.setPower(1)),
+                waitMs(5000),
+                //moves to next shooting spot
+                follow(follower, path2()),
+                follow(follower, path3()),
+                //shoots
+                instant(() -> shooterMotor.setPower(0.5325)),
+                waitMs(3000),
+                instant(() -> intakeServo.setPower(-1)),
+                waitMs(5000),
+                instant(()-> intakeServo.setPower(0)),
+                instant(() -> shooterMotor.setPower(0)),
+                //parks
+                follow(follower, path4())
         );
     }
 
@@ -68,10 +83,10 @@ public class JerryAuto extends LinearOpMode {
         follower.update();
         intakeServo = hardwareMap.get(CRServo.class, "Intake_servo");
         shooterMotor = hardwareMap.get(DcMotor.class, "Shooter");
-        intakeServo = hardwareMap.get(CRServo.class, "Intake_servo");
         Ball_L_servo = hardwareMap.get(CRServo.class, "Ball_L_servo");
         Ball_R_servo = hardwareMap.get(CRServo.class, "Ball_R_servo");
-        waitForStart();
+        intakeMotor = hardwareMap.get(DcMotor.class, "Intake");
+
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
@@ -95,11 +110,16 @@ public class JerryAuto extends LinearOpMode {
         return Paths.curve(apple, point1Control1, point1).linear(apple, point1);
     }
 
-    public Path path1_2() {
-        return Paths.curve(path1Start, path1Control1, path1).linear(path1Start, path1);
+    public Path path2() {
+        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
     }
 
     public Path path3() {
-        return Paths.line(point3Start, point3).linear(point3Start, point3);
+        return Paths.curve(path3Start, path3Control1, path3).linear(path3Start, path3);
+    }
+
+    public Path path4() {
+        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
     }
 }
+
