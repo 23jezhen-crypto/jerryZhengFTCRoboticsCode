@@ -67,22 +67,15 @@ public class JerryTeleOp extends OpMode {
             Ball_L_servo.setPower(0);
             Ball_R_servo.setPower(0);
         }
-
-        /* if (gamepad2.b){
-            intakeServo.setPower(-1);
-        }
-
-        else{
-            intakeServo.setPower(0);
-        }
-
         if (gamepad2.y){
-            intakeServo.setPower(1);
+            intakeMotor.setPower(-1);
+            Ball_L_servo.setPower(-1);
+            Ball_R_servo.setPower(-1);
+        }else {
+            intakeMotor.setPower(0);
+            Ball_L_servo.setPower(0);
+            Ball_R_servo.setPower(0);
         }
-
-        else{
-            intakeServo.setPower(0);
-        } */
 
         intakeServo.setPower(gamepad2.right_stick_x);
 
