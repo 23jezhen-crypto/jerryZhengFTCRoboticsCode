@@ -1782,3 +1782,5 @@ Changes include:
  * The API for the Legacy Module and Core Device Interface Module have been updated.
    - Support for encoders with the Legacy Module is now working.
  * The hardware loop has been updated for better performance.
+#   j e r r y Z h e n g F T C R o b o t i c s C o d e  
+ 
