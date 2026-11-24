@@ -32,16 +32,16 @@ public class JerryAuto extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose apple = poseFactory.of(56, 9, 270);
-    private final Pose point1 = poseFactory.of(8.9907, 9.2575, -90);
+    private final Pose point1 = poseFactory.of(8.7389, 8.754, -90);
     private final Pose point1Control1 = poseFactory.of(37.6028, 59.5867, 0);
-    private final Pose point2Start = poseFactory.of(8.9907, 9.2575, -90);
+    private final Pose point2Start = poseFactory.of(8.7389, 8.754, -90);
     private final Pose point2 = poseFactory.of(23.7889, 105.3874, -90);
     private final Pose point2Control1 = poseFactory.of(33.3431, 60.1253, 0);
     private final Pose path3Start = poseFactory.of(23.7889, 105.3874, -90);
-    private final Pose path3 = poseFactory.of(61.4837, 133.1405, 90);
+    private final Pose path3 = poseFactory.of(59.7695, 131.2537, 90);
     private final Pose path3Control1 = poseFactory.of(65.8048, 106.5412, 0);
-    private final Pose point4Start = poseFactory.of(61.4837, 133.1405, 90);
-    private final Pose point4 = poseFactory.of(12.8031, 118.3001, 90);
+    private final Pose point4Start = poseFactory.of(59.7695, 131.2537, 90);
+    private final Pose point4 = poseFactory.of(14.174, 118.3001, 90);
     private final Pose point4Control1 = poseFactory.of(38.4351, 106.5412, 0);
 
     // Autonomous routine
@@ -49,9 +49,9 @@ public class JerryAuto extends LinearOpMode {
         return sequential(
                 //shoots
                 instant(() -> shooterMotor.setPower(0.5325)),
-                waitMs(3000),
+                waitMs(2500),
                 instant(() -> intakeServo.setPower(-1)),
-                waitMs(5000),
+                waitMs(4000),
                 instant(()-> intakeServo.setPower(0)),
                 instant(() -> shooterMotor.setPower(0)),
                 //moves to get balls
@@ -59,15 +59,15 @@ public class JerryAuto extends LinearOpMode {
                 instant(()->intakeMotor.setPower(1)),
                 instant(()->Ball_L_servo.setPower(1)),
                 instant(()->Ball_R_servo.setPower(1)),
-                waitMs(5000),
+                waitMs(3000),
                 //moves to next shooting spot
                 follow(follower, path2()),
                 follow(follower, path3()),
                 //shoots
                 instant(() -> shooterMotor.setPower(0.5325)),
-                waitMs(3000),
+                waitMs(2500),
                 instant(() -> intakeServo.setPower(-1)),
-                waitMs(5000),
+                waitMs(4000),
                 instant(()-> intakeServo.setPower(0)),
                 instant(() -> shooterMotor.setPower(0)),
                 //parks
