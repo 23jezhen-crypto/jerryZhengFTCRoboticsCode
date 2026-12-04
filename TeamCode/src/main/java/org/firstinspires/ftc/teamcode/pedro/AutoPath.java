@@ -32,12 +32,14 @@ public class AutoPath extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                //Shoots
                 instant(() -> shooterMotor.setPower(0.5325)),
                 waitMs(3000),
                 instant(() -> intakeServo.setPower(-1)),
                 waitMs(5000),
                 instant(()-> intakeServo.setPower(0)),
                 instant(() -> shooterMotor.setPower(0)),
+                //Parks
                 follow(follower, path1())
         );
     }

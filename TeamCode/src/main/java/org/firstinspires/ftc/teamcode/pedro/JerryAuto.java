@@ -19,7 +19,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "JerryAuto", group = "Autonomous")
+@Autonomous(name = "JerryAuto")
 public class JerryAuto extends LinearOpMode {
 
     private Follower follower;
@@ -44,9 +44,10 @@ public class JerryAuto extends LinearOpMode {
     private final Pose point4 = poseFactory.of(14.174, 118.3001, 90);
     private final Pose point4Control1 = poseFactory.of(38.4351, 106.5412, 0);
 
-    // Autonomous routine
+    // Autonomous routine MAINZ
     public Command autoRoutine() {
         return sequential(
+
                 //shoots
                 instant(() -> shooterMotor.setPower(0.5325)),
                 waitMs(2500),
@@ -54,15 +55,18 @@ public class JerryAuto extends LinearOpMode {
                 waitMs(4000),
                 instant(()-> intakeServo.setPower(0)),
                 instant(() -> shooterMotor.setPower(0)),
+
                 //moves to get balls
                 follow(follower, path1()),
                 instant(()->intakeMotor.setPower(1)),
                 instant(()->Ball_L_servo.setPower(1)),
                 instant(()->Ball_R_servo.setPower(1)),
                 waitMs(3000),
+
                 //moves to next shooting spot
                 follow(follower, path2()),
                 follow(follower, path3()),
+
                 //shoots
                 instant(() -> shooterMotor.setPower(0.5325)),
                 waitMs(2500),
@@ -70,6 +74,7 @@ public class JerryAuto extends LinearOpMode {
                 waitMs(4000),
                 instant(()-> intakeServo.setPower(0)),
                 instant(() -> shooterMotor.setPower(0)),
+
                 //parks
                 follow(follower, path4())
         );

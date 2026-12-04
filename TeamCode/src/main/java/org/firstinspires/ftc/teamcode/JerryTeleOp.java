@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+//IMPORTS
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -8,18 +9,26 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 @TeleOp(name="JerryTeleOp")
 public class JerryTeleOp extends OpMode {
-    DcMotor intakeMotor;
+
+
+    //SHOOTING SYSTEM DEFINING
+    CRServo intakeServo;
     DcMotor shooterMotor;
+
+
+    //DRIVE MOTORS DEFINING
     DcMotor frontLeftMotor;
     DcMotor frontRightMotor;
     DcMotor backLeftMotor;
     DcMotor backRightMotor;
 
-    CRServo intakeServo;
+
+    //INTAKE SYSTEM DEFINING
+    DcMotor intakeMotor;
     CRServo Ball_L_servo;
     CRServo Ball_R_servo;
 
-    // JOSHS CODE
+    // SMOOTHING DRIVING VARIABLES
     private final SlewRateLimiter driveLimiter = new SlewRateLimiter(6.0);
     private final SlewRateLimiter strafeLimiter = new SlewRateLimiter(6.0);
     private final SlewRateLimiter rotateLimiter = new SlewRateLimiter(6.0);
@@ -27,10 +36,11 @@ public class JerryTeleOp extends OpMode {
     @Override
     public void init(){
 
-
-        intakeMotor = hardwareMap.get(DcMotor.class, "Intake");
+        //SHOOTING SYSTEM HARDWARE MAP
+        intakeServo = hardwareMap.get(CRServo.class, "Intake_servo");
         shooterMotor = hardwareMap.get(DcMotor.class, "Shooter");
 
+        //DRIVE MOTORS HARDWARE MAP
         frontLeftMotor = hardwareMap.get(DcMotor.class,"frontLeftMotor");
         frontRightMotor = hardwareMap.get(DcMotor.class,"frontRightMotor");
         backLeftMotor = hardwareMap.get(DcMotor.class,"backLeftMotor");
@@ -40,12 +50,12 @@ public class JerryTeleOp extends OpMode {
         backLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        intakeServo = hardwareMap.get(CRServo.class, "Intake_servo");
+        //INTAKE SYSTEMS HARDWARE MAP
+        intakeMotor = hardwareMap.get(DcMotor.class, "Intake");
         Ball_L_servo = hardwareMap.get(CRServo.class, "Ball_L_servo");
         Ball_R_servo = hardwareMap.get(CRServo.class, "Ball_R_servo");
 
-        // JOSHS CODE (delete comments when encoders are on and ready)
-
+        //ENCODERS HARDWARE MAP
         frontLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         frontRightMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -58,32 +68,39 @@ public class JerryTeleOp extends OpMode {
     @Override
     public void loop(){
 
-        if (gamepad2.a){
-            intakeMotor.setPower(1);
-            Ball_L_servo.setPower(1);
-            Ball_R_servo.setPower(1);
-        }else {
-            intakeMotor.setPower(0);
-            Ball_L_servo.setPower(0);
-            Ball_R_servo.setPower(0);
-        }
-        if (gamepad2.y){
-            intakeMotor.setPower(-1);
-            Ball_L_servo.setPower(-1);
-            Ball_R_servo.setPower(-1);
-        }else {
-            intakeMotor.setPower(0);
-            Ball_L_servo.setPower(0);
-            Ball_R_servo.setPower(0);
-        }
+        //INTAKE SYSTEM OLD
+//        if (gamepad2.a){
+//            intakeMotor.setPower(1);        //MAKES ALL INTAKE MOTORS AND SERVOS GO NORMAL DIRECTION (INTAKES BALLS)
+//            Ball_L_servo.setPower(1);
+//            Ball_R_servo.setPower(1);
+//        }else {
+//            intakeMotor.setPower(0);        //TURNS OFF ALL INTAKE MOTORS AND SERVOS
+//            Ball_L_servo.setPower(0);
+//            Ball_R_servo.setPower(0);
+//        }
+//        if (gamepad2.y){
+//            intakeMotor.setPower(-1);       //MAKES ALL INTAKE MOTORS AND SERVOS GO BACKWARDS (FOR EJECTING EXTRA BALLS)
+//            Ball_L_servo.setPower(-1);
+//            Ball_R_servo.setPower(-1);
+//        }else {
+//            intakeMotor.setPower(0);        //TURNS OFF ALL INTAKE MOTORS AND SERVOS
+//            Ball_L_servo.setPower(0);
+//            Ball_R_servo.setPower(0);
+//        }
 
-        intakeServo.setPower(gamepad2.right_stick_x);
+        // INTAKE SYSTEM NEW
+        intakeMotor.setPower(-gamepad2.left_stick_x);    // USES LEFT JOYSTICK ON GAMEPAD 2 TO CONTROL INTAKE AND OUT TAKE SYSTEM
+        Ball_L_servo.setPower(-gamepad2.left_stick_x);
+        Ball_R_servo.setPower(gamepad2.left_stick_x);
 
-        if (gamepad2.right_trigger == 1.0){
+        //INTAKE TO THE FLYWHEEL
+        intakeServo.setPower(gamepad2.right_stick_x);       //USES THE RIGHT STICK ON CONTROLLER TO INTAKE (CAN GO FORWARDS AND REVERSE)
+
+        //FLYWHEEL FOR SHOOTING
+        if (gamepad2.right_trigger == 1.0){     // TURNING ON THE FLYWHEEL
             shooterMotor.setPower(0.5325);
         }
-
-        if (gamepad2.left_trigger == 1.0) {
+        if (gamepad2.left_trigger == 1.0)  {     //TURNS OFF THE FLYWHEEL
             shooterMotor.setPower(0);
         }
 
@@ -91,11 +108,11 @@ public class JerryTeleOp extends OpMode {
         double rx=0;
         double x =0;
 
-        y=gamepad1.left_stick_y;
+        y=  gamepad1.left_stick_y;
         rx= gamepad1.right_stick_x;
-        x= gamepad1.left_stick_x * 1.1;
+        x=  gamepad1.left_stick_x * 1.1;
 
-        // JOSHS CODE
+        // JOSH'S CODE FOR SMOOTH ACCELERATION
 
         double filteredY = driveLimiter.calculate(y);
         double filteredX = strafeLimiter.calculate(x);
@@ -114,6 +131,7 @@ public class JerryTeleOp extends OpMode {
         backRightPower =  filteredY-filteredX+filteredRx;
 
     /*
+    NORMAL DRIVING CODE - COMMENT OUT JOSHES CODE OUT IF USE
     frontLeftPower =   y-x-rx;
     frontRightPower = -y-x-rx;
     backLeftPower =    y-x+rx;
@@ -127,7 +145,7 @@ public class JerryTeleOp extends OpMode {
 
     }
 
-    // JOSHS CODE
+    // JOSH'S CODE
     private static class SlewRateLimiter {
         private final double rateLimit;
         private double prevValue;
