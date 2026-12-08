@@ -11,6 +11,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -18,6 +19,12 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+// LIMELIGHT IMPORTS
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.LLStatus;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @Autonomous(name = "JerryAuto")
 public class JerryAuto extends LinearOpMode {
@@ -27,7 +34,7 @@ public class JerryAuto extends LinearOpMode {
     private CRServo Ball_L_servo;
     private CRServo Ball_R_servo;
     private DcMotor intakeMotor;
-    private DcMotor shooterMotor;
+    private DcMotorEx shooterMotor;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -49,12 +56,17 @@ public class JerryAuto extends LinearOpMode {
         return sequential(
 
                 //shoots
-                instant(() -> shooterMotor.setPower(0.5325)),
+                instant(() -> shooterMotor.setVelocity(0.5325)),
                 waitMs(2500),
                 instant(() -> intakeServo.setPower(-1)),
                 waitMs(4000),
                 instant(()-> intakeServo.setPower(0)),
                 instant(() -> shooterMotor.setPower(0)),
+
+//                deadline(
+//                        waitMs(5000), DEADLINES!!!!!
+//                        follow(follower, path1())
+//                ),
 
                 //moves to get balls
                 follow(follower, path1()),
@@ -68,7 +80,7 @@ public class JerryAuto extends LinearOpMode {
                 follow(follower, path3()),
 
                 //shoots
-                instant(() -> shooterMotor.setPower(0.5325)),
+                instant(() -> shooterMotor.setVelocity(0.5325)),
                 waitMs(2500),
                 instant(() -> intakeServo.setPower(-1)),
                 waitMs(4000),

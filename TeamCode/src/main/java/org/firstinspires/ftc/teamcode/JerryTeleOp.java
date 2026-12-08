@@ -2,18 +2,22 @@ package org.firstinspires.ftc.teamcode;
 
 //IMPORTS
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.teamcode.subsystems.Camera;
+
 @TeleOp(name="JerryTeleOp")
 public class JerryTeleOp extends OpMode {
-
+    // CLASS FOR CAMERA
+    Camera camera;
 
     //SHOOTING SYSTEM DEFINING
     CRServo intakeServo;
-    DcMotor shooterMotor;
+    DcMotorEx shooterMotor;
 
 
     //DRIVE MOTORS DEFINING
@@ -35,10 +39,11 @@ public class JerryTeleOp extends OpMode {
 
     @Override
     public void init(){
+        camera = new Camera(hardwareMap);
 
         //SHOOTING SYSTEM HARDWARE MAP
         intakeServo = hardwareMap.get(CRServo.class, "Intake_servo");
-        shooterMotor = hardwareMap.get(DcMotor.class, "Shooter");
+        shooterMotor = hardwareMap.get(DcMotorEx.class, "Shooter");
 
         //DRIVE MOTORS HARDWARE MAP
         frontLeftMotor = hardwareMap.get(DcMotor.class,"frontLeftMotor");
@@ -61,13 +66,16 @@ public class JerryTeleOp extends OpMode {
         backLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
     }
 
     @Override
     public void loop(){
-
+        // CAMERA TELEMETRY
+        telemetry.addData("apriltags", camera.apriltag());
+        telemetry.addData("shootor motor", shooterMotor.getVelocity());
+        telemetry.update();
         //INTAKE SYSTEM OLD
 //        if (gamepad2.a){
 //            intakeMotor.setPower(1);        //MAKES ALL INTAKE MOTORS AND SERVOS GO NORMAL DIRECTION (INTAKES BALLS)
@@ -91,17 +99,20 @@ public class JerryTeleOp extends OpMode {
         // INTAKE SYSTEM NEW
         intakeMotor.setPower(-gamepad2.left_stick_x);    // USES LEFT JOYSTICK ON GAMEPAD 2 TO CONTROL INTAKE AND OUT TAKE SYSTEM
         Ball_L_servo.setPower(-gamepad2.left_stick_x);
-        Ball_R_servo.setPower(gamepad2.left_stick_x);
+        Ball_R_servo.setPower(-gamepad2.left_stick_x);
 
         //INTAKE TO THE FLYWHEEL
         intakeServo.setPower(gamepad2.right_stick_x);       //USES THE RIGHT STICK ON CONTROLLER TO INTAKE (CAN GO FORWARDS AND REVERSE)
 
         //FLYWHEEL FOR SHOOTING
-        if (gamepad2.right_trigger == 1.0){     // TURNING ON THE FLYWHEEL
+        if (gamepad2.right_trigger == 1.0) {     // TURNING ON THE FLYWHEEL
             shooterMotor.setPower(0.5325);
         }
         if (gamepad2.left_trigger == 1.0)  {     //TURNS OFF THE FLYWHEEL
             shooterMotor.setPower(0);
+        }
+        if (gamepad2.right_bumper) {                //MAKES FLYWHEEL GO BACKWARD
+            shooterMotor.setPower(-0.05);
         }
 
         double y =0;

@@ -16,7 +16,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-@Autonomous(name = "AutoPath")
+@Autonomous(name = "AutoPark")
 public class AutoPark extends LinearOpMode {
 
     private Follower follower;
