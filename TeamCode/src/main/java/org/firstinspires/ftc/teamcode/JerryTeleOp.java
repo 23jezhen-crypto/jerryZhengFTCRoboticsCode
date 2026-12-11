@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-
+//  IMPORTS THE CAMERA MOD
 import org.firstinspires.ftc.teamcode.subsystems.Camera;
 
 @TeleOp(name="JerryTeleOp")
@@ -106,7 +106,7 @@ public class JerryTeleOp extends OpMode {
 
         //FLYWHEEL FOR SHOOTING
         if (gamepad2.right_trigger == 1.0) {     // TURNING ON THE FLYWHEEL
-            shooterMotor.setPower(0.5325);
+            shooterMotor.setVelocity(0.55);
         }
         if (gamepad2.left_trigger == 1.0)  {     //TURNS OFF THE FLYWHEEL
             shooterMotor.setPower(0);

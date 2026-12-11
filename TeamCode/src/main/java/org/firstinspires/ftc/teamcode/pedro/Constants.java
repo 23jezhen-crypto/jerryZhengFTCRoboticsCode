@@ -28,11 +28,12 @@ public class Constants {
             c.backRightDirection.set(DcMotorSimple.Direction.REVERSE);
             c.manualBrakeMode.set(true);
         });
+
         public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
             c.name.set("pinpoint");
             c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-            c.xPodOffset.set(1.5370097122793123);
-            c.yPodOffset.set(-0.011964396932932336);
+            c.xPodOffset.set(6.12092025636688);
+            c.yPodOffset.set(-0.8739356544074112);
             c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
             c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
             c.globalDistanceUnit.set(DistanceUnit.INCH);
