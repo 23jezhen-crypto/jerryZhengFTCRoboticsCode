@@ -15,12 +15,13 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @Autonomous(name = "AutoPath")
 public class AutoPath extends LinearOpMode {
 
     private Follower follower;
-    private DcMotor shooterMotor;
+    private DcMotorEx shooterMotor;
 
     private CRServo intakeServo;
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -33,12 +34,12 @@ public class AutoPath extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 //Shoots
-                instant(() -> shooterMotor.setPower(0.5325)),
+                instant(() -> shooterMotor.setVelocity(1450)),
                 waitMs(3000),
                 instant(() -> intakeServo.setPower(-1)),
                 waitMs(5000),
                 instant(()-> intakeServo.setPower(0)),
-                instant(() -> shooterMotor.setPower(0)),
+                instant(() -> shooterMotor.setVelocity(0)),
                 //Parks
                 follow(follower, path1())
         );
@@ -51,7 +52,7 @@ public class AutoPath extends LinearOpMode {
         follower.setPose(apple);
         follower.update();
         intakeServo = hardwareMap.get(CRServo.class, "Intake_servo");
-        shooterMotor = hardwareMap.get(DcMotor.class, "Shooter");
+        shooterMotor = hardwareMap.get(DcMotorEx.class, "Shooter");
 
 
         waitForStart();
