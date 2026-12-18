@@ -85,7 +85,7 @@ public class JerryAuto extends LinearOpMode {
                 conditional( // IF FUNCTION APRILTAG = TRUE THEN SHOOTS IF FALSE THEN PARKS
                         () -> camera.apriltag(),
                         shoot,
-                        follow(follower, path4()),
+                        follow(follower, path4())
                 )
 //                    // SHOOTS IF SEES APRILTAGS IF NOT JUST GOES PARK?
 //                    instant(() -> shooterMotor.setVelocity(0.5325)),
@@ -96,7 +96,8 @@ public class JerryAuto extends LinearOpMode {
 //                    instant(() -> shooterMotor.setPower(0)),
 //                //parks
 //                follow(follower, path4()),
-//        );
+        );
+
     }
             Command shoot = sequential(
                     instant(() -> shooterMotor.setVelocity(0.5325)),
@@ -105,7 +106,7 @@ public class JerryAuto extends LinearOpMode {
                     waitMs(4000),
                     instant(()-> intakeServo.setPower(0)),
                     instant(() -> shooterMotor.setPower(0)),
-                    follow(follower, path4()),
+                    follow(follower, path4())
                     );
 
     @Override

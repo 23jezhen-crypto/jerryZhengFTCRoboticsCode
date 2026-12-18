@@ -105,15 +105,15 @@ public class JerryTeleOp extends OpMode {
         intakeServo.setPower(gamepad2.right_stick_x);       //USES THE RIGHT STICK ON CONTROLLER TO INTAKE (CAN GO FORWARDS AND REVERSE)
 
         //FLYWHEEL FOR SHOOTING
-        if (gamepad2.right_trigger == 1.0) {     // TURNING ON THE FLYWHEEL
-            shooterMotor.setVelocity(0.55);
+        if (gamepad2.right_trigger > 0.7) {     // TURNING ON THE FLYWHEEL
+            shooterMotor.setVelocity(1000);
         }
-        if (gamepad2.left_trigger == 1.0)  {     //TURNS OFF THE FLYWHEEL
+        if (gamepad2.left_trigger > 0.7)  {     //TURNS OFF THE FLYWHEEL
             shooterMotor.setPower(0);
         }
-        if (gamepad2.right_bumper) {                //MAKES FLYWHEEL GO BACKWARD
-            shooterMotor.setPower(-0.05);
-        }
+//        if (gamepad2.right_bumper) {                //MAKES FLYWHEEL GO BACKWARD
+//            shooterMotor.setPower(-0.05);
+//        }
 
         double y =0;
         double rx=0;
