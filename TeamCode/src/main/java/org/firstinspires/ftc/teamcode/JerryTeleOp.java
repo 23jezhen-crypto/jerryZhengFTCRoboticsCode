@@ -106,7 +106,7 @@ public class JerryTeleOp extends OpMode {
 
         //FLYWHEEL FOR SHOOTING
         if (gamepad2.right_trigger > 0.7) {     // TURNING ON THE FLYWHEEL
-            shooterMotor.setVelocity(1450);
+            shooterMotor.setVelocity(1400);
         }
         if (gamepad2.left_trigger > 0.7)  {     //TURNS OFF THE FLYWHEEL
             shooterMotor.setPower(0);
