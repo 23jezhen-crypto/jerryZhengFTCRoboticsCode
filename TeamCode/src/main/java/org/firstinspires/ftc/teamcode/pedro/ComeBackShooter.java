@@ -94,7 +94,7 @@ public class ComeBackShooter extends LinearOpMode {
 
                 conditional(
                         ()->camera.apriltag(),
-                        parallel(shoot,
+                        sequential(shoot,
                                 follow(follower, path4()) ),
 
                         follow(follower, path4())
@@ -102,7 +102,8 @@ public class ComeBackShooter extends LinearOpMode {
                 follow(follower, path4()),
                 conditional(
                         ()->camera.apriltag(),
-                        parallel(shoot, follow(follower, path5())),
+                        sequential(shoot,
+                                follow(follower, path5())),
                         follow(follower, path5())
                         )
         );
@@ -156,24 +157,3 @@ public class ComeBackShooter extends LinearOpMode {
             telemetry.update();
         }
     }}
-
-//    public Path path1() {
-//        return Paths.curve(start, path1Control1, path1).linear(start, path1);
-//    }
-//
-//    public Path path2() {
-//        return Paths.line(point2Start, point2).linear(point2Start, point2);
-//    }
-//
-//    public Path path3() {
-//        return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
-//    }
-//
-//    public Path path4() {
-//        return Paths.curve(point4Start, point4Control1, point4Control2, point4Control3, point4).linear(point4Start, point4);
-//    }
-//
-//    public Path path5() {
-//        return Paths.curve(point5Start, point5Control1, point5).linear(point5Start, point5);
-//    }
-//}
