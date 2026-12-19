@@ -16,7 +16,7 @@ public class Camera {
         limelight.setPollRateHz(30);
         limelight.start();
     }
-    public boolean apriltag{      //FUNCTION TO SEE IF CAN FIND APRILTAGS
+    public boolean apriltag(){      //FUNCTION TO SEE IF CAN FIND APRILTAGS
         LLResult result = limelight.getLatestResult();
         if (result != null && result.isValid()){
             List<LLResultTypes.FiducialResult> apriltag = result.getFiducialResults();
@@ -28,4 +28,13 @@ public class Camera {
         }
         return false; //    RETURNS FALSE IF NOTHING HAPPENS
     }
+
+
+
+
+
+
+
+
+
 }
