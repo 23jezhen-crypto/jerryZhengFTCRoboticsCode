@@ -63,7 +63,7 @@ public class ComeBackShooter extends LinearOpMode {
     }
 
     public Path path2() {
-        return Paths.line(point2Start, point2).linear(point2Start, point2);
+        return Paths.line(point2Start, point2).linear(point2Start, point2).with(Constants.foresightConfig.maxPathSpeed.at(0.5)); // MAKES GO 50% SLOWER
     }
 
     public Path path3() {
@@ -81,29 +81,29 @@ public class ComeBackShooter extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
 
-                shoot,
+                shoot, //   SHOOTS
 
+                follow(follower, path1()), //   DRIVES TO GARDEN
 
-                follow(follower, path1()),
+                parallel(intakeOn,      // COLLECT BALLS FROM GARDEN
 
-                parallel(intakeOn,
                 follow(follower, path2())),
 
-                parallel(intakeOff,
+                parallel(intakeOff,         //GO BACK TO ORIGNIAL SHOOTING AREA
                 follow(follower, path3())),
 
                 conditional(
-                        ()->camera.apriltag(),
+                        ()->camera.apriltag(),      //  SHOOT IF SEES APRILTAGS
                         sequential(shoot,
-                                follow(follower, path4()) ),
+                                follow(follower, path4()) ),        // MOVES ON TO NEXT SHOOTING AREA
 
                         follow(follower, path4())
                 ),
-                follow(follower, path4()),
+                follow(follower, path4()),                  //  WILL SHOOT IF SEES APRIL TAGS AND PARKS IF NOT
                 conditional(
                         ()->camera.apriltag(),
                         sequential(shoot,
-                                follow(follower, path5())),
+                                follow(follower, path5())),     //  PARKS
                         follow(follower, path5())
                         )
         );
